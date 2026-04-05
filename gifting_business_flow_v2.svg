@@ -1,0 +1,191 @@
+<svg width="100%" viewBox="0 0 720 1460" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<!-- Step 1: KOL pickup -->
+<g onclick="sendPrompt('KOLピックアップの詳細設計を教えて')">
+<rect x="60" y="30" width="600" height="60" rx="8" fill="#1a3d2e" stroke="#0f6e56" stroke-width="0.5"/>
+<text x="360" y="52" text-anchor="middle" dominant-baseline="central" fill="#5cd4a8" font-family="'Anthropic Sans', sans-serif" font-size="14" font-weight="500">1. KOLピックアップ</text>
+<text x="360" y="72" text-anchor="middle" dominant-baseline="central" fill="#3ba680" font-family="'Anthropic Sans', sans-serif" font-size="12">KOL_MASTERへ登録 / PF・カテゴリ・ティア・language・各アカウントURL・フォロワー数</text>
+</g>
+<line x1="360" y1="90" x2="360" y2="118" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- Step 2: Campaign + Gifting request -->
+<g onclick="sendPrompt('キャンペーン登録とGifting依頼の詳細フローを教えて')">
+<rect x="60" y="118" width="600" height="60" rx="8" fill="#1a3d2e" stroke="#0f6e56" stroke-width="0.5"/>
+<text x="360" y="140" text-anchor="middle" dominant-baseline="central" fill="#5cd4a8" font-family="'Anthropic Sans', sans-serif" font-size="14" font-weight="500">2. キャンペーン登録 + Gifting依頼作成</text>
+<text x="360" y="160" text-anchor="middle" dominant-baseline="central" fill="#3ba680" font-family="'Anthropic Sans', sans-serif" font-size="12">CAMPAIGN_MASTER + GIFTING_REQUESTS登録（status=drafted）/ brand・商品・SKU・コスト</text>
+</g>
+<line x1="360" y1="178" x2="360" y2="206" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- Step 3 (NEW): KOL打診・承諾 -->
+<g onclick="sendPrompt('KOL打診・承諾フローの詳細設計を教えて')">
+<rect x="60" y="206" width="600" height="70" rx="8" fill="#1a3d2e" stroke="#0f6e56" stroke-width="0.5"/>
+<text x="360" y="226" text-anchor="middle" dominant-baseline="central" fill="#5cd4a8" font-family="'Anthropic Sans', sans-serif" font-size="14" font-weight="500">3. KOL打診・承諾</text>
+<text x="360" y="244" text-anchor="middle" dominant-baseline="central" fill="#3ba680" font-family="'Anthropic Sans', sans-serif" font-size="11">通知エージェント: メッセージ生成→DM送信リスト→担当者がDMで送信 → KOLがフォーム入力 → BQ連携</text>
+<text x="360" y="262" text-anchor="middle" dominant-baseline="central" fill="#3ba680" font-family="'Anthropic Sans', sans-serif" font-size="11">offered → accepted → 住所取得 / declined → 終了 / ハッシュタグ付与ルール伝達 / 未回答→打診リマインド</text>
+</g>
+<line x1="360" y1="276" x2="360" y2="304" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- Step 4: Shipped trigger -->
+<g onclick="sendPrompt('発送トリガーの自動化フローを教えて')">
+<rect x="60" y="304" width="600" height="60" rx="8" fill="#1a3d2e" stroke="#0f6e56" stroke-width="0.5"/>
+<text x="360" y="326" text-anchor="middle" dominant-baseline="central" fill="#5cd4a8" font-family="'Anthropic Sans', sans-serif" font-size="14" font-weight="500">4. 発送 → ステータス更新</text>
+<text x="360" y="346" text-anchor="middle" dominant-baseline="central" fill="#3ba680" font-family="'Anthropic Sans', sans-serif" font-size="12">status="shipped" + tracking_number → 1週間後に収集開始日を自動セット</text>
+</g>
+<line x1="360" y1="364" x2="360" y2="392" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- Step 5: Auto collection block -->
+<rect x="60" y="392" width="600" height="360" rx="8" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="76" y="412" fill="#c2c0b6" font-family="'Anthropic Sans', sans-serif" font-size="12" font-weight="500">5. 投稿の発見（自動収集ループ）　月水金・最大3ヶ月</text>
+
+<g onclick="sendPrompt('収集エージェントの設計を教えて')">
+<rect x="80" y="426" width="260" height="56" rx="6" fill="#2a2a4d" stroke="#534ab7" stroke-width="0.5"/>
+<text x="210" y="447" text-anchor="middle" dominant-baseline="central" fill="#b0adee" font-family="'Anthropic Sans', sans-serif" font-size="14" font-weight="500">収集エージェント</text>
+<text x="210" y="465" text-anchor="middle" dominant-baseline="central" fill="#8580d4" font-family="'Anthropic Sans', sans-serif" font-size="11">IG / YT / X からAPI取得（TTは手動）</text>
+</g>
+<line x1="340" y1="454" x2="380" y2="454" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g onclick="sendPrompt('POST_RAWの格納・デデュプ・自動消去ロジックを教えて')">
+<rect x="380" y="426" width="260" height="56" rx="6" fill="#2a2a4d" stroke="#534ab7" stroke-width="0.5"/>
+<text x="510" y="447" text-anchor="middle" dominant-baseline="central" fill="#b0adee" font-family="'Anthropic Sans', sans-serif" font-size="14" font-weight="500">POST_RAW格納</text>
+<text x="510" y="465" text-anchor="middle" dominant-baseline="central" fill="#8580d4" font-family="'Anthropic Sans', sans-serif" font-size="12">platform_post_idでデデュプ / 期限付き</text>
+</g>
+
+<line x1="210" y1="482" x2="210" y2="510" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<g onclick="sendPrompt('自動判定エージェントの詳細設計を教えて')">
+<rect x="80" y="510" width="260" height="56" rx="6" fill="#3d2a1a" stroke="#854f0b" stroke-width="0.5"/>
+<text x="210" y="531" text-anchor="middle" dominant-baseline="central" fill="#e8b86a" font-family="'Anthropic Sans', sans-serif" font-size="14" font-weight="500">自動判定エージェント</text>
+<text x="210" y="549" text-anchor="middle" dominant-baseline="central" fill="#c49040" font-family="'Anthropic Sans', sans-serif" font-size="10">商品名(タイトル/ハッシュタグ/概要)+時期整合性</text>
+</g>
+<line x1="340" y1="538" x2="380" y2="538" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g onclick="sendPrompt('人間レビューUIの設計を教えて')">
+<rect x="380" y="510" width="260" height="56" rx="6" fill="#2d2d2d" stroke="#5f5e5a" stroke-width="0.5"/>
+<text x="510" y="531" text-anchor="middle" dominant-baseline="central" fill="#c2c0b6" font-family="'Anthropic Sans', sans-serif" font-size="14" font-weight="500">人間レビュー</text>
+<text x="510" y="549" text-anchor="middle" dominant-baseline="central" fill="#9c9a92" font-family="'Anthropic Sans', sans-serif" font-size="11">承認→昇格 / 却下→RAW残留 / 放置→再通知</text>
+</g>
+
+<line x1="210" y1="566" x2="210" y2="594" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<g onclick="sendPrompt('POST_MASTERへの確定フローを教えて')">
+<rect x="80" y="594" width="560" height="56" rx="6" fill="#1a3d2e" stroke="#0f6e56" stroke-width="0.5"/>
+<text x="360" y="615" text-anchor="middle" dominant-baseline="central" fill="#5cd4a8" font-family="'Anthropic Sans', sans-serif" font-size="14" font-weight="500">POST_MASTER確定</text>
+<text x="360" y="633" text-anchor="middle" dominant-baseline="central" fill="#3ba680" font-family="'Anthropic Sans', sans-serif" font-size="12">human_review_status=approved / source=api_matched / campaign_id紐付け</text>
+</g>
+
+<!-- Separator: auto-termination & anomaly detection -->
+<line x1="80" y1="664" x2="640" y2="664" stroke="#555" stroke-width="0.5" stroke-dasharray="3 2"/>
+<text x="96" y="680" fill="#9c9a92" font-family="'Anthropic Sans', sans-serif" font-size="11" font-weight="500">自動終了・異常検知</text>
+
+<g onclick="sendPrompt('投稿削除検知の仕組みを教えて')">
+<rect x="80" y="694" width="270" height="44" rx="6" fill="#3d1a1a" stroke="#a32d2d" stroke-width="0.5"/>
+<text x="215" y="710" text-anchor="middle" dominant-baseline="central" fill="#e87070" font-family="'Anthropic Sans', sans-serif" font-size="13" font-weight="500">投稿削除検知</text>
+<text x="215" y="728" text-anchor="middle" dominant-baseline="central" fill="#c44040" font-family="'Anthropic Sans', sans-serif" font-size="11">PERF収集失敗で検知 / 特別対応不要</text>
+</g>
+
+<g onclick="sendPrompt('収集終了条件の設計を教えて')">
+<rect x="370" y="694" width="270" height="44" rx="6" fill="#2d2d2d" stroke="#5f5e5a" stroke-width="0.5"/>
+<text x="505" y="710" text-anchor="middle" dominant-baseline="central" fill="#c2c0b6" font-family="'Anthropic Sans', sans-serif" font-size="13" font-weight="500">3ヶ月超過 → expired</text>
+<text x="505" y="728" text-anchor="middle" dominant-baseline="central" fill="#9c9a92" font-family="'Anthropic Sans', sans-serif" font-size="11">そのKOLの収集活動を自動終了</text>
+</g>
+
+<line x1="360" y1="752" x2="360" y2="780" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- Step 6: Thank you + Data submission (2 types) -->
+<rect x="60" y="780" width="600" height="260" rx="8" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="76" y="800" fill="#c2c0b6" font-family="'Anthropic Sans', sans-serif" font-size="12" font-weight="500">6. お礼 + データ提出依頼（2種類）</text>
+
+<!-- Thank you mail -->
+<g onclick="sendPrompt('お礼メール自動送信の設計を教えて')">
+<rect x="80" y="814" width="185" height="56" rx="6" fill="#3d1f1a" stroke="#993c1d" stroke-width="0.5"/>
+<text x="172" y="835" text-anchor="middle" dominant-baseline="central" fill="#e8956a" font-family="'Anthropic Sans', sans-serif" font-size="13" font-weight="500">お礼メール自動送信</text>
+<text x="172" y="853" text-anchor="middle" dominant-baseline="central" fill="#c4703a" font-family="'Anthropic Sans', sans-serif" font-size="11">approved確定後にトリガー</text>
+</g>
+
+<!-- Type 1: Post confirmation request -->
+<g onclick="sendPrompt('投稿確認フォームの設計を教えて')">
+<rect x="278" y="814" width="185" height="56" rx="6" fill="#3d1f1a" stroke="#993c1d" stroke-width="0.5"/>
+<text x="370" y="831" text-anchor="middle" dominant-baseline="central" fill="#e8956a" font-family="'Anthropic Sans', sans-serif" font-size="13" font-weight="500">投稿確認依頼</text>
+<text x="370" y="847" text-anchor="middle" dominant-baseline="central" fill="#c4703a" font-family="'Anthropic Sans', sans-serif" font-size="10">IG/YT/X:4週後未発見時 / TT:即時送信</text>
+<text x="370" y="861" text-anchor="middle" dominant-baseline="central" fill="#c4703a" font-family="'Anthropic Sans', sans-serif" font-size="11">→ POST_MASTER直接格納</text>
+</g>
+
+<!-- Type 2: Performance data request -->
+<g onclick="sendPrompt('成績提出フォームの設計を教えて')">
+<rect x="476" y="814" width="165" height="56" rx="6" fill="#3d1f1a" stroke="#993c1d" stroke-width="0.5"/>
+<text x="558" y="831" text-anchor="middle" dominant-baseline="central" fill="#e8956a" font-family="'Anthropic Sans', sans-serif" font-size="13" font-weight="500">成績提出依頼</text>
+<text x="558" y="847" text-anchor="middle" dominant-baseline="central" fill="#c4703a" font-family="'Anthropic Sans', sans-serif" font-size="11">IG/TT/YTのみ・確定2週後1回</text>
+<text x="558" y="861" text-anchor="middle" dominant-baseline="central" fill="#c4703a" font-family="'Anthropic Sans', sans-serif" font-size="11">非公開指標→PERF_* / X不要</text>
+</g>
+
+<!-- Reminders -->
+<line x1="370" y1="870" x2="370" y2="894" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="558" y1="870" x2="558" y2="894" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<g>
+<rect x="278" y="894" width="363" height="40" rx="6" fill="#2a2a4d" stroke="#534ab7" stroke-width="0.5"/>
+<text x="460" y="911" text-anchor="middle" dominant-baseline="central" fill="#b0adee" font-family="'Anthropic Sans', sans-serif" font-size="12" font-weight="500">リマインド自動送信（中間 + 期限直前 / 未提出者のみ）</text>
+<text x="460" y="925" text-anchor="middle" dominant-baseline="central" fill="#8580d4" font-family="'Anthropic Sans', sans-serif" font-size="11">COMMUNICATION_LOG記録 / template_id + language対応</text>
+</g>
+
+<!-- Incentive (both posting and performance submission) -->
+<line x1="172" y1="870" x2="172" y2="948" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g onclick="sendPrompt('インセンティブ自動通知の仕組みを教えて')">
+<rect x="80" y="948" width="185" height="56" rx="6" fill="#1f3520" stroke="#3b6d11" stroke-width="0.5"/>
+<text x="172" y="967" text-anchor="middle" dominant-baseline="central" fill="#a0d878" font-family="'Anthropic Sans', sans-serif" font-size="13" font-weight="500">投稿+成績提出</text>
+<text x="172" y="983" text-anchor="middle" dominant-baseline="central" fill="#a0d878" font-family="'Anthropic Sans', sans-serif" font-size="13" font-weight="500">インセンティブ通知</text>
+<text x="172" y="999" text-anchor="middle" dominant-baseline="central" fill="#70b040" font-family="'Anthropic Sans', sans-serif" font-size="11">確認即時に自動送信</text>
+</g>
+
+<!-- Unprovided alert -->
+<line x1="558" y1="934" x2="558" y2="958" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="476" y="958" width="165" height="40" rx="6" fill="#2d2d2d" stroke="#5f5e5a" stroke-width="0.5"/>
+<text x="558" y="975" text-anchor="middle" dominant-baseline="central" fill="#c2c0b6" font-family="'Anthropic Sans', sans-serif" font-size="12" font-weight="500">期限後→社内アラート</text>
+<text x="558" y="989" text-anchor="middle" dominant-baseline="central" fill="#9c9a92" font-family="'Anthropic Sans', sans-serif" font-size="11">手動フォローに切替</text>
+</g>
+
+<text x="360" y="1024" text-anchor="middle" fill="#9c9a92" font-family="'Anthropic Sans', sans-serif" font-size="11">※ お礼メール・インセンティブはhuman_review_status=approved確定後にトリガー</text>
+
+<line x1="360" y1="1040" x2="360" y2="1068" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- Step 7: Performance collection -->
+<g onclick="sendPrompt('PF別成績収集エージェントの設計を教えて')">
+<rect x="60" y="1068" width="600" height="70" rx="8" fill="#1a3d2e" stroke="#0f6e56" stroke-width="0.5"/>
+<text x="360" y="1090" text-anchor="middle" dominant-baseline="central" fill="#5cd4a8" font-family="'Anthropic Sans', sans-serif" font-size="14" font-weight="500">7. 公開指標の定期自動収集（API）</text>
+<text x="360" y="1110" text-anchor="middle" dominant-baseline="central" fill="#3ba680" font-family="'Anthropic Sans', sans-serif" font-size="12">IG/YT/Xの確定投稿 / 火木土 x 1ヶ月 / collected_by=api（TTは定期収集対象外）</text>
+<text x="360" y="1126" text-anchor="middle" dominant-baseline="central" fill="#3ba680" font-family="'Anthropic Sans', sans-serif" font-size="12">→ PERF_COMMON + {IG,YT,X}_EXT / TT公開指標はStep6フォーム / 非公開→PERF_PRIVATE(Step6)</text>
+</g>
+<line x1="360" y1="1138" x2="360" y2="1166" stroke="#9c9a92" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- Dashboard -->
+<g onclick="sendPrompt('ダッシュボードの構成を教えて')">
+<rect x="60" y="1166" width="600" height="60" rx="8" fill="#2d2d2d" stroke="#5f5e5a" stroke-width="0.5"/>
+<text x="360" y="1188" text-anchor="middle" dominant-baseline="central" fill="#c2c0b6" font-family="'Anthropic Sans', sans-serif" font-size="14" font-weight="500">ダッシュボード（Looker Studio）</text>
+<text x="360" y="1208" text-anchor="middle" dominant-baseline="central" fill="#9c9a92" font-family="'Anthropic Sans', sans-serif" font-size="12">投稿率 / PF別成績推移 / KOLランキング / 未投稿アラート / キャンペーン横断比較</text>
+</g>
+
+<!-- Legend -->
+<rect x="60" y="1258" width="14" height="14" rx="2" fill="#0f6e56" opacity="0.5"/>
+<text x="80" y="1269" fill="#c2c0b6" font-family="'Anthropic Sans', sans-serif" font-size="12">人間アクション</text>
+<rect x="190" y="1258" width="14" height="14" rx="2" fill="#534ab7" opacity="0.5"/>
+<text x="210" y="1269" fill="#c2c0b6" font-family="'Anthropic Sans', sans-serif" font-size="12">自動処理エージェント</text>
+<rect x="320" y="1258" width="14" height="14" rx="2" fill="#993c1d" opacity="0.5"/>
+<text x="340" y="1269" fill="#c2c0b6" font-family="'Anthropic Sans', sans-serif" font-size="12">自動通知（2種類）</text>
+<rect x="470" y="1258" width="14" height="14" rx="2" fill="#5f5e5a" opacity="0.5"/>
+<text x="490" y="1269" fill="#c2c0b6" font-family="'Anthropic Sans', sans-serif" font-size="12">人間レビュー介入</text>
+
+<!-- Form flow annotations -->
+<rect x="60" y="1290" width="600" height="118" rx="6" fill="none" stroke="#555" stroke-width="0.5" stroke-dasharray="3 2"/>
+<text x="76" y="1308" fill="#9c9a92" font-family="'Anthropic Sans', sans-serif" font-size="11">フォーム経路: 投稿確認フォーム → POST_MASTER (source=kol_submitted) / 成績提出フォーム → PERF_PRIVATE_{IG,TT,YT} (collected_by=kol_submitted)</text>
+<text x="76" y="1326" fill="#9c9a92" font-family="'Anthropic Sans', sans-serif" font-size="11">全通知はCOMMUNICATION_LOG + COMM_TEMPLATEで管理 / KOL_MASTER.countryに基づき言語切替</text>
+<text x="76" y="1344" fill="#9c9a92" font-family="'Anthropic Sans', sans-serif" font-size="11">GIFTING_REQUESTS status: drafted → offered → accepted → address_collected → shipped → collecting → completed / expired / declined</text>
+<text x="76" y="1362" fill="#9c9a92" font-family="'Anthropic Sans', sans-serif" font-size="11">POST_RAW.match_status: matched(自動昇格) / unmatched(削除) / needs_review(人間レビュー) — POST_MASTER.source: api_matched / kol_submitted / manual — PERF_COMMON.collected_by: api / kol_submitted / manual</text>
+<text x="76" y="1380" fill="#9c9a92" font-family="'Anthropic Sans', sans-serif" font-size="11">非公開指標が最終的に取得不可の場合: 公開指標のみで確定（PERF_PRIVATE_*のレコードが存在しない）</text>
+<text x="76" y="1398" fill="#9c9a92" font-family="'Anthropic Sans', sans-serif" font-size="11">担当者手入力(collected_by=manual)の根拠: KOLからのアナリティクス画面スクリーンショット</text>
+
+<text x="360" y="1445" text-anchor="middle" fill="#73726c" font-family="'Anthropic Sans', sans-serif" font-size="11">各ノードをクリックすると詳細設計を確認できます</text>
+</svg>

@@ -1,0 +1,296 @@
+<style>
+body { background: #1a1a1a; margin: 0; padding: 20px; }
+#erd svg { width: 100%; }
+</style>
+<div id="erd"></div>
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+await document.fonts.ready;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"Anthropic Sans", sans-serif',
+  themeVariables: {
+    darkMode: true,
+    fontSize: '13px',
+    fontFamily: '"Anthropic Sans", sans-serif',
+    lineColor: '#9c9a92',
+    textColor: '#e0dfda',
+    primaryColor: '#2a2a3d',
+    primaryTextColor: '#e0dfda',
+    primaryBorderColor: '#6c6bb3',
+    secondaryColor: '#2d2d2d',
+    tertiaryColor: '#333',
+    background: '#1a1a1a',
+    mainBkg: '#2a2a3d',
+    nodeBorder: '#6c6bb3',
+    attributeBackgroundColorOdd: '#252525',
+    attributeBackgroundColorEven: '#2d2d2d',
+  },
+});
+const { svg } = await mermaid.render('erd-svg', `erDiagram
+  CAMPAIGN_MASTER ||--o{ GIFTING_REQUESTS : "contains"
+  KOL_MASTER ||--o{ GIFTING_REQUESTS : "receives"
+  KOL_MASTER ||--o{ POST_RAW : "generates"
+  GIFTING_REQUESTS ||--o{ POST_RAW : "triggers"
+  GIFTING_REQUESTS ||--o{ POST_MASTER : "linked"
+  KOL_MASTER ||--o{ POST_MASTER : "owns"
+  CAMPAIGN_MASTER ||--o{ POST_MASTER : "aggregates"
+  POST_RAW ||--o| POST_MASTER : "promoted to"
+  POST_MASTER ||--o{ PERF_COMMON : "public metrics"
+  PERF_COMMON ||--o| PERF_IG_EXT : "IG public"
+  PERF_COMMON ||--o| PERF_TT_EXT : "TT public"
+  PERF_COMMON ||--o| PERF_YT_EXT : "YT public"
+  PERF_COMMON ||--o| PERF_X_EXT : "X public"
+  POST_MASTER ||--o| PERF_PRIVATE_IG : "IG private"
+  POST_MASTER ||--o| PERF_PRIVATE_TT : "TT private"
+  POST_MASTER ||--o| PERF_PRIVATE_YT : "YT private"
+  COMM_TEMPLATE ||--o{ COMMUNICATION_LOG : "uses"
+  KOL_MASTER ||--o{ COMMUNICATION_LOG : "receives"
+  GIFTING_REQUESTS ||--o{ COMMUNICATION_LOG : "about"
+  POST_MASTER ||--o{ COMMUNICATION_LOG : "regarding"
+
+  CAMPAIGN_MASTER {
+    STRING campaign_id PK
+    STRING campaign_name
+    STRING brand_name
+    FLOAT budget
+    FLOAT cost_per_gift
+    STRING currency
+    DATE start_date
+    DATE end_date
+    STRING status
+    STRING description
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+  }
+
+  KOL_MASTER {
+    STRING kol_id PK
+    STRING name
+    STRING email
+    STRING language
+    STRING country
+    STRING category
+    STRING tier
+    STRING status
+    STRING ig_handle
+    STRING ig_account_type
+    INTEGER ig_followers
+    STRING tt_handle
+    INTEGER tt_followers
+    STRING yt_channel_id
+    INTEGER yt_subscribers
+    STRING x_handle
+    INTEGER x_followers
+    STRING ig_dm_url
+    STRING x_user_id
+    STRING x_dm_url
+    STRING tt_profile_url
+    STRING line_url
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+  }
+
+  GIFTING_REQUESTS {
+    STRING request_id PK
+    STRING kol_id FK
+    STRING campaign_id FK
+    STRING product_name
+    STRING hash_tag_rule
+    STRING product_sku
+    FLOAT product_cost
+    INTEGER quantity
+    STRING currency
+    STRING shipping_address
+    STRING status
+    TIMESTAMP offered_at
+    TIMESTAMP accepted_at
+    DATE shipped_at
+    STRING tracking_number
+    DATE collection_start_at
+    DATE collection_end_at
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+  }
+
+  POST_RAW {
+    STRING raw_id PK
+    STRING kol_id FK
+    STRING request_id FK
+    STRING platform
+    STRING platform_post_id
+    STRING post_url
+    STRING post_text
+    STRING media_type
+    TIMESTAMP posted_at
+    STRING match_status
+    STRING ai_match_reason
+    TIMESTAMP collected_at
+    TIMESTAMP expires_at
+  }
+
+  POST_MASTER {
+    STRING post_id PK
+    STRING kol_id FK
+    STRING request_id FK
+    STRING campaign_id FK
+    STRING raw_id FK
+    STRING platform
+    STRING post_url
+    STRING post_text
+    STRING post_type
+    STRING media_type
+    STRING source
+    BOOLEAN pr_disclosed
+    STRING ai_match_reason
+    STRING human_review_status
+    TIMESTAMP confirmed_at
+    TIMESTAMP created_at
+  }
+
+  PERF_COMMON {
+    STRING perf_id PK
+    STRING post_id FK
+    STRING platform
+    TIMESTAMP collected_at
+    INTEGER likes
+    INTEGER comments
+    INTEGER followers_at_time
+    STRING collected_by
+  }
+
+  PERF_IG_EXT {
+    STRING perf_id FK
+    INTEGER view_count
+  }
+
+  PERF_TT_EXT {
+    STRING perf_id FK
+    INTEGER views
+    INTEGER shares
+  }
+
+  PERF_YT_EXT {
+    STRING perf_id FK
+    INTEGER views
+  }
+
+  PERF_X_EXT {
+    STRING perf_id FK
+    INTEGER impressions
+    INTEGER reposts
+    INTEGER replies
+    INTEGER quotes
+    INTEGER bookmarks
+    INTEGER video_views
+  }
+
+  PERF_PRIVATE_IG {
+    STRING private_perf_id PK
+    STRING post_id FK
+    INTEGER reach
+    INTEGER impressions
+    INTEGER saves
+    INTEGER shares
+    TIMESTAMP collected_at
+    STRING collected_by
+  }
+
+  PERF_PRIVATE_TT {
+    STRING private_perf_id PK
+    STRING post_id FK
+    FLOAT fyp_rate
+    INTEGER profile_views
+    TIMESTAMP collected_at
+    STRING collected_by
+  }
+
+  PERF_PRIVATE_YT {
+    STRING private_perf_id PK
+    STRING post_id FK
+    INTEGER subscribers_gained
+    FLOAT watch_time_hours
+    FLOAT avg_view_duration
+    TIMESTAMP collected_at
+    STRING collected_by
+  }
+
+  COMMUNICATION_LOG {
+    STRING comm_id PK
+    STRING kol_id FK
+    STRING request_id FK
+    STRING post_id FK
+    STRING comm_type
+    STRING channel
+    STRING subject
+    STRING comm_body
+    STRING dm_url
+    STRING template_id
+    TIMESTAMP scheduled_send_at
+    TIMESTAMP sent_at
+    STRING sent_by
+    STRING response_status
+    TIMESTAMP responded_at
+  }
+
+  COMM_TEMPLATE {
+    STRING template_id PK
+    STRING comm_type
+    STRING language
+    STRING subject
+    STRING body
+    STRING channel
+    TIMESTAMP updated_at
+  }
+
+  SYSTEM_LOG {
+    STRING log_id PK
+    STRING agent_name
+    STRING action_type
+    STRING severity
+    STRING detail
+    STRING related_entity_type
+    STRING related_entity_id
+    TIMESTAMP created_at
+  }
+`);
+document.getElementById('erd').innerHTML = svg;
+document.querySelectorAll('#erd svg.erDiagram .node').forEach(node => {
+  const firstPath = node.querySelector('path[d]');
+  if (!firstPath) return;
+  const d = firstPath.getAttribute('d');
+  const nums = d.match(/-?[\d.]+/g)?.map(Number);
+  if (!nums || nums.length < 8) return;
+  const xs = [nums[0], nums[2], nums[4], nums[6]];
+  const ys = [nums[1], nums[3], nums[5], nums[7]];
+  const x = Math.min(...xs), y = Math.min(...ys);
+  const w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', x); rect.setAttribute('y', y);
+  rect.setAttribute('width', w); rect.setAttribute('height', h);
+  rect.setAttribute('rx', '8');
+  for (const a of ['fill', 'stroke', 'stroke-width', 'class', 'style']) {
+    if (firstPath.hasAttribute(a)) rect.setAttribute(a, firstPath.getAttribute(a));
+  }
+  firstPath.replaceWith(rect);
+});
+document.querySelectorAll('#erd svg.erDiagram .row-rect-odd path, #erd svg.erDiagram .row-rect-even path').forEach(p => {
+  p.setAttribute('stroke', 'none');
+});
+document.querySelectorAll('#erd svg text').forEach(t => {
+  t.style.fill = '#e0dfda';
+});
+document.querySelectorAll('#erd svg.erDiagram .row-rect-odd path, #erd svg.erDiagram .row-rect-odd rect').forEach(p => {
+  p.style.fill = '#252530';
+});
+document.querySelectorAll('#erd svg.erDiagram .row-rect-even path, #erd svg.erDiagram .row-rect-even rect').forEach(p => {
+  p.style.fill = '#2d2d3a';
+});
+document.querySelectorAll('#erd svg.erDiagram .node rect').forEach(r => {
+  if (!r.closest('.row-rect-odd') && !r.closest('.row-rect-even')) {
+    r.style.fill = '#3a3a5c';
+    r.style.stroke = '#7c7abf';
+  }
+});
+</script>
